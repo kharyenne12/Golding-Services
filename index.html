@@ -1,147 +1,544 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Golding Services Transportation | 4x4 Goods Transport, Klang Valley</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#2a2b2d;--surface:#333436;--line:#48494c;--text:#ecebe6;--muted:#aeada8;--gold:#c9a24b;--gold-2:#e2c071;--ink:#1d1e1f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Barlow,system-ui,sans-serif}
-h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0;line-height:1.02}
-a{color:inherit}
-.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
-header b{font:800 20px 'Barlow Condensed';letter-spacing:.08em;color:var(--gold)}
-header a{text-decoration:none;color:var(--muted);font-weight:500}
-header a:hover{color:var(--gold-2)}
-.btn{display:inline-block;padding:14px 28px;font:700 18px 'Barlow Condensed';letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:2px solid var(--gold);border-radius:3px;background:none;color:var(--text);cursor:pointer;transition:background .15s}
-.btn.gold{background:var(--gold);color:var(--ink)}
-.btn.gold:hover{background:var(--gold-2)}
-.btn.ghost:hover{background:rgba(201,162,75,.12)}
-.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:40px 0 80px}
-.hero h1{font-size:clamp(46px,7.5vw,84px);font-weight:800}
-.hero p{color:var(--muted);max-width:40ch;margin:20px 0 30px;font-size:19px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.logo{
-    display:block;
-    width:100%;
-    max-width:420px;
-    aspect-ratio:1 / 1;
-    height:auto;
-    object-fit:cover;
-    object-position:center;
-    border-radius:50%;
-    border:3px solid var(--gold);
-    margin-left:auto;
-}
-.road{height:12px;background:var(--ink);position:relative}
-.road::after{content:"";position:absolute;left:0;right:0;top:5px;border-top:2px dashed var(--gold)}
-section{padding:72px 0}
-h2{font-size:clamp(32px,4.5vw,46px);margin-bottom:28px}
-.list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;border-top:1px solid var(--line)}
-.list div{padding:20px 0;border-bottom:1px solid var(--line)}
-.list h3{font-size:24px;color:var(--gold);margin-bottom:4px}
-.list p{margin:0;color:var(--muted)}
-.alt{background:var(--surface)}
-.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
-.steps li{counter-increment:s;padding-top:16px;border-top:2px solid var(--gold);color:var(--muted)}
-.steps li::before{content:counter(s);font:800 36px 'Barlow Condensed';color:var(--gold);display:block;line-height:1}
-.steps b{display:block;font:700 22px 'Barlow Condensed';text-transform:uppercase;color:var(--text);margin:6px 0 2px}
-.book{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
-.info p{color:var(--muted);margin:0 0 14px}
-.info .num{font:800 clamp(32px,5vw,44px) 'Barlow Condensed';color:var(--gold);text-decoration:none;display:block;margin:4px 0 16px}
-form{display:grid;gap:14px}
-label{display:grid;gap:6px;font-weight:600;font-size:15px}
-input,select,textarea{font:inherit;background:var(--ink);color:var(--text);border:1px solid var(--line);border-radius:3px;padding:12px 14px;width:100%}
-textarea{min-height:90px;resize:vertical}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-footer{background:var(--ink);padding:24px 0;color:var(--muted);font-size:15px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media (max-width:800px){.hero,.book{grid-template-columns:1fr;gap:32px}.logo{
-    max-width:300px;
-    margin:0 auto;
-    order:-1;
-}.list,.steps{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
-.form-group input[type="file"] {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #aa843c;
-    border-radius: 8px;
-    background: #fff;
-    color: #333;
-}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-.form-group small {
-    display: block;
-    margin-top: 8px;
-    color: #888;
-    font-size: 12px;
-}
-</style></head>
+    <title>Golding Services Transportation | 4x4 Goods Transport, Klang Valley</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #2a2b2d;
+            --surface: #333436;
+            --line: #48494c;
+            --text: #ecebe6;
+            --muted: #aeada8;
+            --gold: #c9a24b;
+            --gold-2: #e2c071;
+            --ink: #1d1e1f;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+        }
+
+        body {
+            margin: 0;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            background: var(--bg);
+            color: var(--text);
+            font: 400 17px/1.6 'Barlow', system-ui, sans-serif;
+        }
+
+        h1, h2, h3 {
+            margin: 0;
+            font-family: 'Barlow Condensed', Impact, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: .02em;
+            line-height: 1.02;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        header b {
+            color: var(--gold);
+            font: 800 20px 'Barlow Condensed';
+            letter-spacing: .08em;
+        }
+
+        header a {
+            color: var(--muted);
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        header a:hover {
+            color: var(--gold-2);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border: 2px solid var(--gold);
+            border-radius: 3px;
+            background: none;
+            color: var(--text);
+            font: 700 18px 'Barlow Condensed';
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background .15s;
+        }
+
+        .btn.gold {
+            background: var(--gold);
+            color: var(--ink);
+        }
+
+        .btn.gold:hover {
+            background: var(--gold-2);
+        }
+
+        .btn.ghost:hover {
+            background: rgba(201, 162, 75, .12);
+        }
+
+        .btn:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid var(--gold-2);
+            outline-offset: 3px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 48px;
+            padding: 40px 0 80px;
+        }
+
+        .hero h1 {
+            font-size: clamp(46px, 7.5vw, 84px);
+            font-weight: 800;
+        }
+
+        .hero p {
+            max-width: 40ch;
+            margin: 20px 0 30px;
+            color: var(--muted);
+            font-size: 19px;
+        }
+
+        .cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            aspect-ratio: 1 / 1;
+            height: auto;
+            margin-left: auto;
+            border: 3px solid var(--gold);
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .road {
+            position: relative;
+            height: 12px;
+            background: var(--ink);
+        }
+
+        .road::after {
+            position: absolute;
+            top: 5px;
+            right: 0;
+            left: 0;
+            border-top: 2px dashed var(--gold);
+            content: "";
+        }
+
+        section {
+            padding: 72px 0;
+        }
+
+        h2 {
+            margin-bottom: 28px;
+            font-size: clamp(32px, 4.5vw, 46px);
+        }
+
+        .list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0 48px;
+            border-top: 1px solid var(--line);
+        }
+
+        .list div {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .list h3 {
+            margin-bottom: 4px;
+            color: var(--gold);
+            font-size: 24px;
+        }
+
+        .list p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .alt {
+            background: var(--surface);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            counter-reset: step;
+        }
+
+        .steps li {
+            padding-top: 16px;
+            border-top: 2px solid var(--gold);
+            color: var(--muted);
+            counter-increment: step;
+        }
+
+        .steps li::before {
+            display: block;
+            color: var(--gold);
+            font: 800 36px 'Barlow Condensed';
+            line-height: 1;
+            content: counter(step);
+        }
+
+        .steps b {
+            display: block;
+            margin: 6px 0 2px;
+            color: var(--text);
+            font: 700 22px 'Barlow Condensed';
+            text-transform: uppercase;
+        }
+
+        .book {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 56px;
+        }
+
+        .info p {
+            margin: 0 0 14px;
+            color: var(--muted);
+        }
+
+        .info .num {
+            display: block;
+            margin: 4px 0 16px;
+            color: var(--gold);
+            font: 800 clamp(32px, 5vw, 44px) 'Barlow Condensed';
+            text-decoration: none;
+        }
+
+        form {
+            display: grid;
+            gap: 14px;
+        }
+
+        label {
+            display: grid;
+            gap: 6px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            background: var(--ink);
+            color: var(--text);
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        footer {
+            padding: 24px 0;
+            background: var(--ink);
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        footer .wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .hero,
+            .book {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .logo {
+                max-width: 300px;
+                margin: 0 auto;
+                order: -1;
+            }
+
+            .list,
+            .steps,
+            .two {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
 <body>
-<div class="wrap">
-<header><b>GOLDING SERVICES</b><a href="#book">Book</a></header>
-<div class="hero">
-<div>
-<h1>Goods moved by 4x4</h1>
-<p>Reliable transport for goods across the Peninsular Malaysia.</p>
-<div class="cta"><a class="btn gold" href="https://wa.me/60146000654?text=Hi%20Golding%20Services%2C%20I%20need%20to%20transport%20some%20goods." target="_blank" rel="noopener">WhatsApp us</a><a class="btn ghost" href="tel:+60146000654">Call</a></div>
-</div>
-<img class="logo" src="Golding Services logo.png" alt="Golding Services Transportation logo: grey 4x4 pickup carrying cargo, base Klang Valley, 24 hours">
-</div></div>
-<div class="road" aria-hidden="true"></div>
 
-<section><div class="wrap">
-<h2>What we move</h2>
-<div class="list">
-<div><h3>Home &amp; room moves</h3><p>Boxes and appliances, tied down securely.</p></div>
-<div><h3>Project materials</h3><p>Tools, building supplies and equipment, on time.</p></div>
-<div><h3>Urgent delivery</h3><p>Day or night, on call 24 hours across the valley.</p></div>
-</div></div></section>
+    <div class="wrap">
 
-<section class="alt"><div class="wrap">
-<h2>How it works</h2>
-<ol class="steps">
-<li><b>Contact us</b>Send your goods and locations.</li>
-<li><b>Get a quote</b>We confirm size, distance and timing.</li>
-<li><b>We deliver</b>Pickup to drop-off, door to door.</li>
-</ol></div></section>
+        <header>
+            <b>GOLDING SERVICES</b>
+            <a href="#book">Book</a>
+        </header>
 
-<section id="book"><div class="wrap book">
-<div class="info">
-<h2>Book a delivery</h2>
-<p>Fill in the form and WhatsApp opens with your message ready to send. We will response as fast as possible.</p>
-<a class="num" href="tel:+60146000654"> +6014-6000654</a>
-<p>Base: Klang Valley<br>Open 24 hours</p>
-</div>
-<form id="f">
-<div class="two"><label>Name<input id="n" required autocomplete="name"></label>
-<label>Type of goods<select id="t"><option>Home move</option><option>Project materials</option><option>Equipment / stock</option><option>Motorcycle</option><option>Other</option>
-</select></label></div>
-<div class="two"><label>Pick-up<input id="a" required placeholder="e.g. Petaling Jaya"></label>
-<label>Drop-off<input id="b" required placeholder="e.g. Shah Alam"></label></div>
-<label>Details<textarea id="d" placeholder="Items, size or weight, date and time
-Please provide pictures on Whatsapp"></textarea></label>
-<div class="form-group">
-    <label for="itemPhoto">Upload Item Photo</label>
-    <input
-        type="file"
-        id="itemPhoto"
-        accept="image/*"
-    >
-    <small>Please attach the selected photo in WhatsApp.</small>
-</div><button class="btn gold" type="submit">Send via WhatsApp</button>
-</form></div></section>
+        <div class="hero">
 
-<footer><div class="wrap"><span>© 2026 Golding Services Transportation</span><span> +6014-6000654</span></div></footer>
-<script>
-document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
-var g=function(i){return document.getElementById(i).value.trim()};
-var m='Hi Golding Services, I\u2019m '+g('n')+'.\nGoods: '+g('t')+'\nPick-up: '+g('a')+'\nDrop-off: '+g('b')+'\nDetails: '+(g('d')||'-');
-window.open('https://wa.me/60146000654?text='+encodeURIComponent(m),'_blank');});
-</script>
+            <div>
+                <h1>Goods moved by 4x4</h1>
+
+                <p>
+                    Reliable transport for goods across the Peninsular Malaysia.
+                </p>
+
+                <div class="cta">
+                    <a class="btn gold"
+                       href="https://wa.me/60146000654?text=Hi%20Golding%20Services%2C%20I%20need%20to%20transport%20some%20goods"
+                       target="_blank"
+                       rel="noopener">
+                        WhatsApp us
+                    </a>
+
+                    <a class="btn ghost" href="tel:+60146000654">
+                        Call
+                    </a>
+                </div>
+            </div>
+
+            <img
+                class="logo"
+                src="Golding Services logo.png"
+                alt="Golding Services Transportation logo"
+            >
+
+        </div>
+    </div>
+
+    <div class="road" aria-hidden="true"></div>
+
+    <section>
+        <div class="wrap">
+
+            <h2>What we move</h2>
+
+            <div class="list">
+
+                <div>
+                    <h3>Home &amp; room moves</h3>
+                    <p>Boxes and appliances, tied down securely.</p>
+                </div>
+
+                <div>
+                    <h3>Project materials</h3>
+                    <p>Tools, building supplies and equipment, on time.</p>
+                </div>
+
+                <div>
+                    <h3>Urgent delivery</h3>
+                    <p>Day or night, on call 24 hours across the valley.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="alt">
+        <div class="wrap">
+
+            <h2>How it works</h2>
+
+            <ol class="steps">
+
+                <li>
+                    <b>Contact us</b>
+                    Send your goods and locations.
+                </li>
+
+                <li>
+                    <b>Get a quote</b>
+                    We confirm size, distance and timing.
+                </li>
+
+                <li>
+                    <b>We deliver</b>
+                    Pickup to drop-off, door to door.
+                </li>
+
+            </ol>
+        </div>
+    </section>
+
+    <section id="book">
+        <div class="wrap book">
+
+            <div class="info">
+
+                <h2>Book a delivery</h2>
+
+                <p>
+                    Fill in the form and WhatsApp opens with your message ready to send.
+                    We will respond as fast as possible.
+                </p>
+
+                <a class="num" href="tel:+60146000654">
+                    +6014-6000654
+                </a>
+
+                <p>
+                    Base: Klang Valley<br>
+                    Open 24 hours
+                </p>
+
+            </div>
+
+            <form id="bookingForm">
+
+                <div class="two">
+
+                    <label>
+                        Name
+                        <input id="name" required autocomplete="name">
+                    </label>
+
+                    <label>
+                        Type of goods
+                        <select id="goods">
+                            <option>Home move</option>
+                            <option>Project materials</option>
+                            <option>Equipment / stock</option>
+                            <option>Motorcycle</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+
+                </div>
+
+                <div class="two">
+
+                    <label>
+                        Pick-up
+                        <input id="pickup" required placeholder="e.g. Petaling Jaya">
+                    </label>
+
+                    <label>
+                        Drop-off
+                        <input id="dropoff" required placeholder="e.g. Shah Alam">
+                    </label>
+
+                </div>
+
+                <label>
+                    Details
+                    <textarea
+                        id="details"
+                        placeholder="Items, size or weight, date and time">
+                    </textarea>
+                </label>
+
+                <button class="btn gold" type="submit">
+                    Send via WhatsApp
+                </button>
+
+            </form>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrap">
+            <span>© 2026 Golding Services Transportation</span>
+            <span>+6014-6000654</span>
+        </div>
+    </footer>
+
+    <script>
+        const bookingForm = document.getElementById("bookingForm");
+
+        bookingForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const getValue = (id) => {
+                return document.getElementById(id).value.trim();
+            };
+
+            const message = [
+                "Hi Golding Services, I'm " + getValue("name") + ".",
+                "Goods: " + getValue("goods"),
+                "Pick-up: " + getValue("pickup"),
+                "Drop-off: " + getValue("dropoff"),
+                "Details: " + (getValue("details") || "-")
+            ].join("\n");
+
+            const whatsappURL =
+                "https://wa.me/60146000654?text=" +
+                encodeURIComponent(message);
+
+            window.open(whatsappURL, "_blank");
+        });
+    </script>
+
 </body>
 </html>
