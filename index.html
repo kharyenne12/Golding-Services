@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -63,10 +64,21 @@
             padding: 20px 0;
         }
 
+        .brand {
+            display: grid;
+            gap: 2px;
+        }
+
         header b {
             color: var(--gold);
             font: 800 20px 'Barlow Condensed';
             letter-spacing: .08em;
+        }
+
+        .brand small {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: .04em;
         }
 
         header a {
@@ -275,52 +287,6 @@
             font-size: 15px;
         }
 
-        .registration-panel {
-            padding: 28px;
-            border: 1px solid var(--gold);
-            border-left: 5px solid var(--gold);
-            border-radius: 4px;
-            background: var(--surface);
-        }
-
-        .registration-panel .eyebrow {
-            margin: 0 0 10px;
-            color: var(--gold-2);
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-        }
-
-        .registration-panel h3 {
-            margin-bottom: 12px;
-            color: var(--text);
-            font-size: clamp(26px, 4vw, 36px);
-        }
-
-        .registration-panel p {
-            max-width: 65ch;
-            margin: 0 0 18px;
-            color: var(--muted);
-        }
-
-        .registration-number-label {
-            display: block;
-            margin-bottom: 4px;
-            color: var(--muted);
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: .06em;
-            text-transform: uppercase;
-        }
-
-        .registration-number {
-            color: var(--gold-2);
-            font: 800 clamp(24px, 4vw, 32px) 'Barlow Condensed';
-            letter-spacing: .04em;
-            overflow-wrap: anywhere;
-        }
-
         .book {
             display: grid;
             grid-template-columns: .8fr 1.2fr;
@@ -431,7 +397,11 @@
     <div class="wrap">
 
         <header>
-            <b>GOLDING SERVICES</b>
+            <div class="brand">
+                <b>GOLDING SERVICES</b>
+                <small>SSM Registration No.: 202603319336 (AS0525886-P)</small>
+            </div>
+
             <a href="#book">Book</a>
         </header>
 
@@ -553,24 +523,6 @@
         </div>
     </section>
 
-    <section class="alt" id="business-registration">
-        <div class="wrap">
-            <h2>Business Registration</h2>
-
-            <div class="registration-panel">
-                <p class="eyebrow">Official Registration</p>
-                <h3>A Registered Malaysian Business</h3>
-                <p>
-                    Golding Services Transportation is duly registered in Malaysia.<br>
-                    Official registration details are presented below for verification.
-                </p>
-
-                <span class="registration-number-label">SSM Registration Number</span>
-                <div class="registration-number">[202603319336 (AS0525886-P)]</div>
-            </div>
-        </div>
-    </section>
-
     <section id="book">
         <div class="wrap book">
 
@@ -650,10 +602,7 @@
 
     <footer>
         <div class="wrap">
-            <div>
-                <span>© 2026 Golding Services Transportation</span><br>
-                <small>SSM Registration No.: [202603319336 (AS0525886-P)]</small>
-            </div>
+            <span>© 2026 Golding Services Transportation</span>
             <span>+6014-6000654</span>
         </div>
     </footer>
