@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-    <title>Golding Services Transportation | 4x4 Goods Transport, Klang Valley</title>
+    <title>Golding Services Transportation | 4x4 Loads Transport, Klang Valley</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 
@@ -348,15 +348,15 @@
         <div class="hero">
 
             <div>
-                <h1>Goods moved by 4x4</h1>
+                <h1>Loads Delivered by 4x4</h1>
 
                 <p>
-                    Reliable transport for goods across the Peninsular Malaysia.
+                    Reliable transport for loads across the Peninsular Malaysia.
                 </p>
 
                 <div class="cta">
                     <a class="btn gold"
-                       href="https://wa.me/60146000654?text=Hi%20Golding%20Services%2C%20I%20need%20to%20transport%20some%20goods"
+                       href="https://wa.me/60146000654?text=Hi%20Golding%20Services%2C%20I%20need%20to%20transport%20some%20loads"
                        target="_blank"
                        rel="noopener">
                         WhatsApp us
@@ -414,7 +414,7 @@
 
                 <li>
                     <b>Contact us</b>
-                    Send your goods and locations.
+                    Send your loads and locations.
                 </li>
 
                 <li>
@@ -464,8 +464,8 @@
                     </label>
 
                     <label>
-                        Type of goods
-                        <select id="goods">
+                        Type of loads
+                        <select id="loads">
                             <option>Home move</option>
                             <option>Project materials</option>
                             <option>Equipment / stock</option>
@@ -491,12 +491,13 @@
                 </div>
 
                 <label>
-                    Details
-                    <textarea
-                        id="details"
-                        placeholder="Items, size or weight, date and time">
-                    </textarea>
-                </label>
+    Details & Item Photos
+
+    <textarea
+        id="details"
+        placeholder="Describe your items and upload clear photos of the load via WhatsApp. Include size, weight, date and time."
+    ></textarea>
+</label>
 
                 <button class="btn gold" type="submit">
                     Send via WhatsApp
@@ -526,7 +527,7 @@
 
             const message = [
                 "Hi Golding Services, I'm " + getValue("name") + ".",
-                "Goods: " + getValue("goods"),
+                "Loads: " + getValue("loads"),
                 "Pick-up: " + getValue("pickup"),
                 "Drop-off: " + getValue("dropoff"),
                 "Details: " + (getValue("details") || "-")
