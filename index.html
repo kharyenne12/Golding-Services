@@ -240,6 +240,42 @@
             text-transform: uppercase;
         }
 
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .equipment-card {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            background: var(--surface);
+        }
+
+        .equipment-card img {
+            display: block;
+            width: 100%;
+            height: 190px;
+            object-fit: contain;
+        }
+
+        .equipment-card div {
+            padding: 16px;
+        }
+
+        .equipment-card h3 {
+            margin-bottom: 6px;
+            color: var(--gold);
+            font-size: 23px;
+        }
+
+        .equipment-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
         .book {
             display: grid;
             grid-template-columns: .8fr 1.2fr;
@@ -331,6 +367,15 @@
             .steps,
             .two {
                 grid-template-columns: 1fr;
+            }
+
+            .equipment-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+
+            .equipment-card img {
+                height: 140px;
             }
         }
     </style>
@@ -431,6 +476,38 @@
         </div>
     </section>
 
+    <section>
+        <div class="wrap">
+            <h2>Equipment &amp; Tools</h2>
+
+            <div class="equipment-grid">
+
+                <article class="equipment-card">
+                    <img
+                        src="motorcycle ramp (1).png"
+                        alt="Motorcycle Ramp"
+                    >
+                    <div>
+                        <h3>Motorcycle Ramp</h3>
+                        <p>Makes loading and unloading motorcycles easier and more convenient.</p>
+                    </div>
+                </article>
+
+                <article class="equipment-card">
+                    <img
+                        src="c:\Users\User\Downloads\ratchet straps.png"
+                        alt="Ratchet Straps"
+                    >
+                    <div>
+                        <h3>Ratchet Straps</h3>
+                        <p>Used to secure loads during transportation.</p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
     <section id="book">
         <div class="wrap book">
 
@@ -491,13 +568,13 @@
                 </div>
 
                 <label>
-    Details & Item Photos
+                    Details &amp; Item Photos
 
-    <textarea
-        id="details"
-        placeholder="Describe your items and upload clear photos of the load via WhatsApp. Include size, weight, date and time."
-    ></textarea>
-</label>
+                    <textarea
+                        id="details"
+                        placeholder="Describe your items and upload clear photos of the load via WhatsApp. Include size, weight, date and time."
+                    ></textarea>
+                </label>
 
                 <button class="btn gold" type="submit">
                     Send via WhatsApp
