@@ -1,11 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1d1e1f">
+    <title>Golding Services Transportation | 4x4 Loads Transport</title>
 
-    <title>Golding Services Transportation | 4x4 Loads Transport, Klang Valley</title>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
@@ -27,28 +30,261 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: env(safe-area-inset-top, 0px);
+            scroll-padding-top: 20px;
         }
 
         body {
             margin: 0;
-            padding-top: env(safe-area-inset-top, 0px);
-            padding-bottom: env(safe-area-inset-bottom, 0px);
+            position: relative;
+            isolation: isolate;
             background: var(--bg);
-            color: var(--text);
+            color: var(--gold);
             font: 400 17px/1.6 'Chakra Petch', sans-serif;
         }
 
-        h1, h2, h3 {
-            margin: 0;
-            font-family: 'Chakra Petch', sans-serif;
-            text-transform: uppercase;
-            letter-spacing: .02em;
-            line-height: 1.02;
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(
+                    rgba(42, 43, 45, 0.88),
+                    rgba(42, 43, 45, 0.88)
+                ),
+                url("main page bg.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -1;
+            pointer-events: none;
         }
 
-        a {
-            color: inherit;
+        body.intro-active {
+            overflow: hidden;
+        }
+
+        a { color: inherit; }
+
+        /* WELCOME SCREEN */
+        .welcome {
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            isolation: isolate;
+            padding: 28px 24px;
+            background:
+                linear-gradient(90deg, rgba(15,16,17,.94) 0%, rgba(15,16,17,.72) 48%, rgba(15,16,17,.28) 100%),
+                linear-gradient(0deg, rgba(15,16,17,.86), transparent 58%),
+                url("golding services bg.png") center 54% / cover no-repeat,
+                #171819;
+            transition: opacity .85s ease, visibility .85s ease, transform 1s ease;
+        }
+
+        .welcome::before {
+            position: absolute;
+            z-index: -1;
+            inset: 22px;
+            border: 1px solid rgba(201,162,75,.38);
+            content: "";
+            pointer-events: none;
+        }
+
+        .welcome::after {
+            position: absolute;
+            z-index: -1;
+            right: -12%;
+            bottom: -45%;
+            width: 70vw;
+            height: 70vw;
+            border: 1px solid rgba(201,162,75,.12);
+            border-radius: 50%;
+            box-shadow: 0 0 0 45px rgba(201,162,75,.025), 0 0 0 90px rgba(201,162,75,.02);
+            content: "";
+            pointer-events: none;
+        }
+
+        .welcome.is-leaving {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.035);
+            pointer-events: none;
+        }
+
+        .welcome-inner {
+            width: min(1120px, 100%);
+            margin: 0 auto;
+            animation: intro-rise 1s both;
+        }
+
+        @keyframes intro-rise {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-top {
+            position: absolute;
+            top: 54px;
+            right: 7%;
+            left: 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            color: rgba(236,235,230,.7);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+        }
+
+        .welcome-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--gold-2);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .16em;
+        }
+
+        .welcome-brand img {
+            width: 42px;
+            height: 42px;
+            object-fit: cover;
+            display: block;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .welcome-copy {
+            max-width: 850px;
+            padding: 80px 0 70px;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            color: var(--gold-2);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .25em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            width: 42px;
+            height: 1px;
+            background: var(--gold);
+            content: "";
+        }
+
+        .welcome h1 {
+            max-width: 900px;
+            margin: 0;
+            color: var(--text);
+            font-size: clamp(54px, 9.3vw, 118px);
+            font-weight: 700;
+            letter-spacing: -.055em;
+            line-height: .91;
+            text-transform: uppercase;
+        }
+
+        .welcome h1 span {
+            display: block;
+            color: var(--gold-2);
+        }
+
+        .welcome-description {
+            max-width: 470px;
+            margin: 27px 0 34px;
+            color: rgba(236,235,230,.72);
+            font-size: clamp(15px, 1.6vw, 18px);
+            line-height: 1.7;
+        }
+
+        .enter-button {
+            display: inline-flex;
+            min-width: 190px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            padding: 15px 19px;
+            border: 1px solid var(--gold);
+            background: var(--gold);
+            color: var(--ink);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-decoration: none;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background .2s, color .2s, transform .2s;
+        }
+
+        .enter-button:hover {
+            transform: translateY(-3px);
+            background: var(--gold-2);
+        }
+
+        .enter-button span:last-child {
+            font-size: 20px;
+            transition: transform .2s;
+        }
+
+        .enter-button:hover span:last-child {
+            transform: translateX(5px);
+        }
+
+        .welcome-bottom {
+            position: absolute;
+            right: 7%;
+            bottom: 52px;
+            left: 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            color: rgba(236,235,230,.56);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .scroll-line::before {
+            width: 38px;
+            height: 1px;
+            background: var(--gold);
+            content: "";
+        }
+
+        /* MAIN WEBSITE */
+        .site {
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .site.is-visible {
+            opacity: 1;
+            transform: none;
         }
 
         .wrap {
@@ -81,16 +317,6 @@
             letter-spacing: .04em;
         }
 
-        header a {
-            color: var(--muted);
-            font-weight: 500;
-            text-decoration: none;
-        }
-
-        header a:hover {
-            color: var(--gold-2);
-        }
-
         .btn {
             display: inline-block;
             padding: 14px 28px;
@@ -111,16 +337,12 @@
             color: var(--ink);
         }
 
-        .btn.gold:hover {
-            background: var(--gold-2);
-        }
-
-        .btn.ghost:hover {
-            background: rgba(201, 162, 75, .12);
-        }
+        .btn.gold:hover { background: var(--gold-2); }
+        .btn.ghost:hover { background: rgba(201, 162, 75, .12); }
 
         .btn:focus-visible,
         a:focus-visible,
+        button:focus-visible,
         input:focus-visible,
         select:focus-visible,
         textarea:focus-visible {
@@ -154,6 +376,13 @@
             gap: 12px;
         }
 
+        .hero-logo-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+        }
+
         .logo {
             display: block;
             width: 100%;
@@ -165,6 +394,11 @@
             border-radius: 50%;
             object-fit: cover;
             object-position: center;
+        }
+
+        .hero-book-btn {
+            min-width: 180px;
+            text-align: center;
         }
 
         .road {
@@ -182,13 +416,19 @@
             content: "";
         }
 
-        section {
-            padding: 72px 0;
-        }
+        section { padding: 72px 0; }
 
         h2 {
-            margin-bottom: 28px;
+            margin: 0 0 28px;
             font-size: clamp(32px, 4.5vw, 46px);
+            line-height: 1.02;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            margin: 0;
+            line-height: 1.02;
+            text-transform: uppercase;
         }
 
         .list {
@@ -198,7 +438,7 @@
             border-top: 1px solid var(--line);
         }
 
-        .list div {
+        .list > div {
             padding: 20px 0;
             border-bottom: 1px solid var(--line);
         }
@@ -214,9 +454,7 @@
             color: var(--muted);
         }
 
-        .alt {
-            background: var(--surface);
-        }
+        .alt { background: var(--surface); }
 
         .steps {
             display: grid;
@@ -271,9 +509,7 @@
             object-fit: contain;
         }
 
-        .equipment-card div {
-            padding: 16px;
-        }
+        .equipment-card div { padding: 16px; }
 
         .equipment-card h3 {
             margin-bottom: 6px;
@@ -306,10 +542,7 @@
             text-decoration: none;
         }
 
-        form {
-            display: grid;
-            gap: 14px;
-        }
+        form { display: grid; gap: 14px; }
 
         label {
             display: grid;
@@ -318,9 +551,7 @@
             font-weight: 600;
         }
 
-        input,
-        select,
-        textarea {
+        input, select, textarea {
             width: 100%;
             padding: 12px 14px;
             border: 1px solid var(--line);
@@ -330,10 +561,7 @@
             font: inherit;
         }
 
-        textarea {
-            min-height: 90px;
-            resize: vertical;
-        }
+        textarea { min-height: 90px; resize: vertical; }
 
         .two {
             display: grid;
@@ -355,267 +583,280 @@
             gap: 12px;
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-        }
-
         @media (max-width: 800px) {
-            .hero,
-            .book {
+            .welcome {
+                background-position: 58% center;
+            }
+
+            .welcome::before { inset: 12px; }
+
+            .welcome-top {
+                top: 34px;
+                right: 9%;
+                left: 9%;
+                font-size: 9px;
+            }
+
+            .welcome-brand { font-size: 11px; }
+
+            .welcome-copy { padding: 55px 0; }
+
+            .welcome h1 {
+                font-size: clamp(52px, 13vw, 82px);
+            }
+
+            .welcome-bottom {
+                right: 9%;
+                bottom: 34px;
+                left: 9%;
+                font-size: 8px;
+            }
+
+            .hero, .book {
                 grid-template-columns: 1fr;
                 gap: 32px;
+            }
+
+            .hero-logo-group {
+                order: -1;
             }
 
             .logo {
                 max-width: 300px;
                 margin: 0 auto;
-                order: -1;
             }
 
-            .list,
-            .steps,
-            .two {
-                grid-template-columns: 1fr;
-            }
+            .list, .steps, .two { grid-template-columns: 1fr; }
 
             .equipment-grid {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 14px;
             }
 
-            .equipment-card img {
-                height: 140px;
+            .equipment-card img { height: 140px; }
+        }
+
+        @media (max-width: 430px) {
+            .welcome-top-right { display: none; }
+            .welcome-description { max-width: 330px; }
+            .welcome-bottom span:last-child { display: none; }
+            .equipment-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
             }
         }
     </style>
 </head>
 
-<body>
+<body class="intro-active">
 
-    <div class="wrap">
-
-        <header>
-            <div class="brand">
-                <b>GOLDING SERVICES</b>
-                <small>SSM Registration No.: 202603319336 (AS0525886-P)</small>
+    <!-- WELCOME / INTRO SCREEN -->
+    <div class="welcome" id="welcomeScreen">
+        <div class="welcome-top">
+            <div class="welcome-brand">
+                <img src="Golding Services logo.png" alt="Golding Services Logo">
+                <span>Golding Services</span>
             </div>
+            <span class="welcome-top-right">Transportation · Est. 2026</span>
+        </div>
 
-            <a href="#book">Book</a>
-        </header>
-
-        <div class="hero">
-
-            <div>
-                <h1>Loads Delivered by 4x4</h1>
-
-                <p>
-                    Reliable transport for loads across the Peninsular Malaysia.
+        <div class="welcome-inner">
+            <main class="welcome-copy">
+                <div class="eyebrow">4x4 Loads Transportation</div>
+                <h1>Built to haul.<span>Ready to deliver.</span></h1>
+                <p class="welcome-description">
+                    Reliable transport for your loads. From pick-up to drop-off,
+                    we move what matters.
                 </p>
+                <button class="enter-button" id="enterButton" type="button">
+                    <span>Enter website</span>
+                    <span aria-hidden="true">↗</span>
+                </button>
+            </main>
+        </div>
 
-                <div class="cta">
-                    <a class="btn gold"
-                       href="https://wa.me/60146000654?text=Hi%20Golding%20Services%2C%20I%20need%20to%20transport%20some%20loads"
-                       target="_blank"
-                       rel="noopener">
-                        WhatsApp us
-                    </a>
-
-                    <a class="btn ghost" href="tel:+60146000654">
-                        Call
-                    </a>
-                </div>
-            </div>
-
-            <img
-                class="logo"
-                src="Golding Services logo.png"
-                alt="Golding Services Transportation logo"
-            >
-
+        <div class="welcome-bottom">
+            <span class="scroll-line">Klang Valley · Peninsular Malaysia</span>
+            <span>Move with confidence</span>
         </div>
     </div>
 
-    <div class="road" aria-hidden="true"></div>
-
-    <section>
+    <!-- MAIN WEBSITE -->
+    <div class="site" id="mainSite" aria-hidden="true">
         <div class="wrap">
-
-            <h2>What we move</h2>
-
-            <div class="list">
-
-                <div>
-                    <h3>Home &amp; room moves</h3>
-                    <p>Boxes and appliances, tied down securely.</p>
+            <header>
+                <div class="brand">
+                    <b>GOLDING SERVICES</b>
+                    <small>SSM Registration No.: 202603319336 (AS0525886-P)</small>
                 </div>
+            </header>
 
+            <div class="hero">
                 <div>
-                    <h3>Project materials</h3>
-                    <p>Tools, building supplies and equipment, on time.</p>
-                </div>
-
-                <div>
-                    <h3>Urgent delivery</h3>
-                    <p>Day or night, on call 24 hours across the valley.</p>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section class="alt">
-        <div class="wrap">
-
-            <h2>How it works</h2>
-
-            <ol class="steps">
-
-                <li>
-                    <b>Contact us</b>
-                    Send your loads and locations.
-                </li>
-
-                <li>
-                    <b>Get a quote</b>
-                    We confirm size, distance and timing.
-                </li>
-
-                <li>
-                    <b>We deliver</b>
-                    Pickup to drop-off, door to door.
-                </li>
-
-            </ol>
-        </div>
-    </section>
-
-    <section>
-        <div class="wrap">
-            <h2>Equipment &amp; Tools</h2>
-
-            <div class="equipment-grid">
-
-                <article class="equipment-card">
-                    <img
-                        src="motorcycle ramp (1).png"
-                        alt="Motorcycle Ramp"
-                    >
-                    <div>
-                        <h3>Motorcycle Ramp</h3>
-                        <p>Makes loading and unloading motorcycles easier and more convenient.</p>
+                    <h1>Loads Delivered by 4x4</h1>
+                    <p>Reliable transport for loads across Peninsular Malaysia.</p>
+                    <div class="cta">
+                        <a class="btn gold"
+                           href="https://wa.me/60146000654?text=Hi%20Golding%20Services%2C%20I%20need%20to%20transport%20some%20loads"
+                           target="_blank" rel="noopener">
+                            WhatsApp us
+                        </a>
+                        <a class="btn ghost" href="tel:+60146000654">Call</a>
                     </div>
-                </article>
+                </div>
 
-                <article class="equipment-card">
-                    <img
-                        src="ratchet straps.png"
-                        alt="Ratchet Straps"
-                    >
+                <div class="hero-logo-group">
+                    <img class="logo"
+                         src="Golding Services logo.png"
+                         alt="Golding Services Transportation logo">
+                    <a class="btn gold hero-book-btn" href="#book">Book</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="road" aria-hidden="true"></div>
+
+        <section>
+            <div class="wrap">
+                <h2>What we move</h2>
+                <div class="list">
                     <div>
-                        <h3>Ratchet Straps</h3>
-                        <p>Used to secure loads during transportation.</p>
+                        <h3>Home &amp; room items</h3>
+                        <p>Boxes and appliances, tied down securely.</p>
                     </div>
-                </article>
-
+                    <div>
+                        <h3>Project materials</h3>
+                        <p>Tools, building supplies and equipment, on time.</p>
+                    </div>
+                    <div>
+                        <h3>Urgent delivery</h3>
+                        <p>Day or night, on call 24 hours across the valley.</p>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="book">
-        <div class="wrap book">
-
-            <div class="info">
-
-                <h2>Book a delivery</h2>
-
-                <p>
-                    Fill in the form and WhatsApp opens with your message ready to send.
-                    We will respond as fast as possible.
-                </p>
-
-                <a class="num" href="tel:+60146000654">
-                    +6014-6000654
-                </a>
-
-                <p>
-                    Base: Klang Valley<br>
-                    Open 24 hours
-                </p>
-
+        <section class="alt">
+            <div class="wrap">
+                <h2>How it works</h2>
+                <ol class="steps">
+                    <li><b>Contact us</b>Send detail of your loads & location</li>
+                    <li><b>Get a quotation</b>We confirm size, distance and timing.</li>
+                    <li><b>We deliver</b>Pickup to drop-off, door to door.</li>
+                </ol>
             </div>
+        </section>
 
-            <form id="bookingForm">
+        <section>
+            <div class="wrap">
+                <h2>Equipment &amp; Tools</h2>
+                <div class="equipment-grid">
+                    <article class="equipment-card">
+                        <img src="motorcycle ramp (1).png" alt="Motorcycle Ramp">
+                        <div>
+                            <h3>Motorcycle Ramp</h3>
+                            <p>Makes loading and unloading motorcycles easier and more convenient.</p>
+                        </div>
+                    </article>
+                    <article class="equipment-card">
+                        <img src="ratchet straps.png" alt="Ratchet Straps">
+                        <div>
+                            <h3>Ratchet Straps</h3>
+                            <p>Used to secure loads during transportation.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-                <div class="two">
-
-                    <label>
-                        Name
-                        <input id="name" required autocomplete="name">
-                    </label>
-
-                    <label>
-                        Type of loads
-                        <select id="loads">
-                            <option>Home move</option>
-                            <option>Project materials</option>
-                            <option>Equipment / stock</option>
-                            <option>Motorcycle</option>
-                            <option>Other</option>
-                        </select>
-                    </label>
-
+        <section id="book">
+            <div class="wrap book">
+                <div class="info">
+                    <h2>Book a delivery</h2>
+                    <p>
+                        Fill in the form and WhatsApp opens with your message ready to send.
+                        We will respond as fast as possible.
+                    </p>
+                    <a class="num" href="tel:+60146000654">+6014-6000654</a>
+                    <p>Base: Klang Valley<br>Open 24 hours</p>
                 </div>
 
-                <div class="two">
+                <form id="bookingForm">
+                    <div class="two">
+                        <label>
+                            Name
+                            <input id="name" required autocomplete="name">
+                        </label>
+                        <label>
+                            Type of loads
+                            <select id="loads">
+                                <option>Home move</option>
+                                <option>Project materials</option>
+                                <option>Equipment / stock</option>
+                                <option>Motorcycle</option>
+                                <option>Other</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="two">
+                        <label>
+                            Pick-up
+                            <input id="pickup" required placeholder="e.g. Petaling Jaya">
+                        </label>
+                        <label>
+                            Drop-off
+                            <input id="dropoff" required placeholder="e.g. Shah Alam">
+                        </label>
+                    </div>
 
                     <label>
-                        Pick-up
-                        <input id="pickup" required placeholder="e.g. Petaling Jaya">
+                        Details &amp; Item Photos
+                        <textarea id="details"
+                            placeholder="Describe your items and upload clear photos of the load via WhatsApp. Include size, weight, date and time."></textarea>
                     </label>
 
-                    <label>
-                        Drop-off
-                        <input id="dropoff" required placeholder="e.g. Shah Alam">
-                    </label>
+                    <button class="btn gold" type="submit">Send via WhatsApp</button>
+                </form>
+            </div>
+        </section>
 
-                </div>
-
-                <label>
-                    Details &amp; Item Photos
-
-                    <textarea
-                        id="details"
-                        placeholder="Describe your items and upload clear photos of the load via WhatsApp. Include size, weight, date and time."
-                    ></textarea>
-                </label>
-
-                <button class="btn gold" type="submit">
-                    Send via WhatsApp
-                </button>
-
-            </form>
-
-        </div>
-    </section>
-
-    <footer>
-        <div class="wrap">
-            <span>© 2026 Golding Services Transportation</span>
-            <span>+6014-6000654</span>
-        </div>
-    </footer>
+        <footer>
+            <div class="wrap">
+                <span>© 2026 Golding Services Transportation</span>
+                <span>+6014-6000654</span>
+            </div>
+        </footer>
+    </div>
 
     <script>
+        const welcomeScreen = document.getElementById("welcomeScreen");
+        const enterButton = document.getElementById("enterButton");
+        const mainSite = document.getElementById("mainSite");
+
+        enterButton.addEventListener("click", function () {
+            welcomeScreen.classList.add("is-leaving");
+            document.body.classList.remove("intro-active");
+            mainSite.classList.add("is-visible");
+            mainSite.setAttribute("aria-hidden", "false");
+
+            window.setTimeout(function () {
+                welcomeScreen.hidden = true;
+            }, 900);
+        });
+
         const bookingForm = document.getElementById("bookingForm");
 
-        bookingForm.addEventListener("submit", function(event) {
+        bookingForm.addEventListener("submit", function (event) {
             event.preventDefault();
 
-            const getValue = (id) => {
-                return document.getElementById(id).value.trim();
-            };
+            const getValue = (id) =>
+                document.getElementById(id).value.trim();
 
             const message = [
                 "Hi Golding Services, I'm " + getValue("name") + ".",
@@ -629,9 +870,8 @@
                 "https://wa.me/60146000654?text=" +
                 encodeURIComponent(message);
 
-            window.open(whatsappURL, "_blank");
+            window.open(whatsappURL, "_blank", "noopener");
         });
     </script>
-
 </body>
 </html>
