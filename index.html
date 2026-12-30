@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -582,6 +583,20 @@
             gap: 12px;
         }
 
+        /* SCROLL REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition:
+                opacity 0.7s ease,
+                transform 0.7s ease;
+        }
+
+        .reveal.is-revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         @media (max-width: 800px) {
             .welcome {
                 background-position: 58% center;
@@ -648,8 +663,15 @@
                 animation-duration: .01ms !important;
                 transition-duration: .01ms !important;
             }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
         }
     </style>
+
     <meta name="google-site-verification" content="zZVBHvHZfbwghWI4ASCMDC635gtXcY4VVmZ_zX7oGmE" content="noindex" />
 </head>
 
@@ -859,6 +881,30 @@
             window.setTimeout(function () {
                 welcomeScreen.hidden = true;
             }, 900);
+        });
+
+        // SCROLL REVEAL
+        const revealElements = document.querySelectorAll(
+            "section h2, .list > div, .steps li, .equipment-card, .info, #bookingForm, footer"
+        );
+
+        revealElements.forEach((element) => {
+            element.classList.add("reveal");
+        });
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-revealed");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        revealElements.forEach((element) => {
+            revealObserver.observe(element);
         });
 
         const bookingForm = document.getElementById("bookingForm");
