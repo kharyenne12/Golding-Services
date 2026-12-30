@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -816,10 +815,21 @@
                         </label>
                     </div>
 
+                    <div class="two">
+                        <label>
+                            Delivery Date
+                            <input id="date" type="text" required placeholder="e.g. 30/12/2026">
+                        </label>
+                        <label>
+                            Delivery Time
+                            <input id="time" type="text" required placeholder="e.g. 10:00 AM">
+                        </label>
+                    </div>
+
                     <label>
                         Details &amp; Item Photos
                         <textarea id="details"
-                            placeholder="Describe your items and upload clear photos of the load via WhatsApp. Include size, weight, date and time."></textarea>
+                            placeholder="Describe your items and upload clear photos of the load via WhatsApp. Include size and weight."></textarea>
                     </label>
 
                     <button class="btn gold" type="submit">Send via WhatsApp</button>
@@ -864,6 +874,8 @@
                 "Loads: " + getValue("loads"),
                 "Pick-up: " + getValue("pickup"),
                 "Drop-off: " + getValue("dropoff"),
+                "Delivery Date: " + getValue("date"),
+                "Delivery Time: " + getValue("time"),
                 "Details: " + (getValue("details") || "-")
             ].join("\n");
 
